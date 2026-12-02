@@ -1,0 +1,144 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Desktop: Run",
+            "type": "shell",
+            "command": "./gradlew :app:desktopApp:run",
+            "windows": {
+                "command": ".\\gradlew.bat :app:desktopApp:run"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Desktop: Run (Debug)",
+            "type": "shell",
+            "command": "./gradlew :app:desktopApp:run --debug-jvm",
+            "windows": {
+                "command": ".\\gradlew.bat :app:desktopApp:run --debug-jvm"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "gradle-debug",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^> Task :app:desktopApp:run",
+                    "endsPattern": "Listening for transport dt_socket at address: 5005"
+                }
+            }
+        },
+        {
+            "label": "Desktop: Hot Reload",
+            "type": "shell",
+            "command": "./gradlew :app:desktopApp:hotRun --auto",
+            "windows": {
+                "command": ".\\gradlew.bat :app:desktopApp:hotRun --auto"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Server: Run",
+            "type": "shell",
+            "command": "./gradlew :server:run",
+            "windows": {
+                "command": ".\\gradlew.bat :server:run"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Server: Run (Debug)",
+            "type": "shell",
+            "command": "./gradlew :server:run --debug-jvm",
+            "windows": {
+                "command": ".\\gradlew.bat :server:run --debug-jvm"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "gradle-debug",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^> Task :server:run",
+                    "endsPattern": "Listening for transport dt_socket at address: 5005"
+                }
+            }
+        },
+        {
+            "label": "Web (Wasm): Run",
+            "type": "shell",
+            "command": "./gradlew :app:webApp:wasmJsBrowserDevelopmentRun",
+            "windows": {
+                "command": ".\\gradlew.bat :app:webApp:wasmJsBrowserDevelopmentRun"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "webpack",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^> Task :app:webApp:wasmJsBrowserDevelopmentRun",
+                    "endsPattern": "compiled successfully|Loopback:"
+                }
+            }
+        },
+        {
+            "label": "Web (JS): Run",
+            "type": "shell",
+            "command": "./gradlew :app:webApp:jsBrowserDevelopmentRun",
+            "windows": {
+                "command": ".\\gradlew.bat :app:webApp:jsBrowserDevelopmentRun"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Android: Assemble Debug",
+            "type": "shell",
+            "command": "./gradlew :app:androidApp:assembleDebug",
+            "windows": {
+                "command": ".\\gradlew.bat :app:androidApp:assembleDebug"
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Android: Install & Launch Debug",
+            "type": "shell",
+            "command": "./gradlew :app:androidApp:installDebug && adb shell am start -n org.moody.project/.MainActivity",
+            "windows": {
+                "command": ".\\gradlew.bat :app:androidApp:installDebug && adb shell am start -n org.moody.project/.MainActivity"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Tests: Desktop (JVM)",
+            "type": "shell",
+            "command": "./gradlew :app:shared:jvmTest",
+            "windows": {
+                "command": ".\\gradlew.bat :app:shared:jvmTest"
+            },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Tests: Server",
+            "type": "shell",
+            "command": "./gradlew :server:test",
+            "windows": {
+                "command": ".\\gradlew.bat :server:test"
+            },
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}
