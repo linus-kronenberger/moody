@@ -1,0 +1,74 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Web Frontend (Wasm - Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}/app/webApp",
+            "preLaunchTask": "Web (Wasm): Run"
+        },
+        {
+            "name": "Web Frontend (JS / Mobile - Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}/app/webApp",
+            "preLaunchTask": "Web (JS): Run"
+        },
+        {
+            "name": "Desktop App (Gradle Debug)",
+            "type": "java",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005,
+            "preLaunchTask": "Desktop: Run (Debug)"
+        },
+        {
+            "name": "Desktop App (Launch)",
+            "type": "java",
+            "request": "launch",
+            "mainClass": "org.moody.project.MainKt",
+            "projectName": "desktopApp"
+        },
+        {
+            "name": "Server (Gradle Debug)",
+            "type": "java",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005,
+            "preLaunchTask": "Server: Run (Debug)"
+        },
+        {
+            "name": "Server (Launch)",
+            "type": "java",
+            "request": "launch",
+            "mainClass": "org.moody.project.ApplicationKt",
+            "projectName": "server"
+        },
+        {
+            "name": "Attach to JVM (Port 5005)",
+            "type": "java",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Web Frontend + Server",
+            "configurations": [
+                "Server (Launch)",
+                "Web Frontend (JS / Mobile - Chrome)"
+            ]
+        },
+        {
+            "name": "Desktop + Server",
+            "configurations": [
+                "Server (Launch)",
+                "Desktop App (Launch)"
+            ]
+        }
+    ]
+}

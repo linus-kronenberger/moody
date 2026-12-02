@@ -1,0 +1,50 @@
+name: Web Frontend CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-config:
+    name: Validate VS Code & Mobile Web Config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate VS Code JSON files
+        run: |
+          jq empty .vscode/launch.json
+          jq empty .vscode/tasks.json
+          jq empty .vscode/extensions.json
+
+      - name: Verify mobile web viewport and styles
+        run: |
+          grep -q 'viewport-fit=cover' app/webApp/src/webMain/resources/index.html
+          grep -q '100dvh' app/webApp/src/webMain/resources/styles.css
+          grep -q '0.0.0.0' app/webApp/webpack.config.d/devServer.js
+
+  build-web:
+    name: Build Web App (JS & Wasm)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build JS & Wasm Web Bundles
+        run: ./gradlew :app:webApp:jsBrowserDevelopmentWebpack :app:webApp:wasmJsBrowserDevelopmentWebpack --no-daemon
